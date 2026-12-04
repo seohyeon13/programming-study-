@@ -25,7 +25,11 @@ for tc in range(1, T+1):
 
             last_turn = max(last_turn, landing_turn)
 
+<<<<<<< HEAD
             if last_turn <= 50:
+=======
+            if landing_turn <= 50:
+>>>>>>> 12f4ac7f0038bbd20965214c33356a5f2651719f
                 turns[landing_turn].append((landing_r, landing_c, ai))
 
     scores = []
@@ -36,7 +40,11 @@ for tc in range(1, T+1):
         for landing_r, landing_c, weight in turns[turn]:
             for r in range(n):
                 for c in range(m):
+<<<<<<< HEAD
                     distance = abs(c-landing_r) + abs(r-landing_c)
+=======
+                    distance = abs(r-landing_r) + abs(c-landing_c)
+>>>>>>> 12f4ac7f0038bbd20965214c33356a5f2651719f
                     wave_strength = max(0, 3*weight - 5*distance)
                     wave[r][c] += wave_strength
 
@@ -45,7 +53,11 @@ for tc in range(1, T+1):
         # max(0, 물결 세기 - 혼탁도) 
         for r in range(n):
             for c in range(m):
+<<<<<<< HEAD
                 score += max(0, wave[r][c]+soil[r][c])
+=======
+                score += max(0, wave[r][c]-soil[r][c])
+>>>>>>> 12f4ac7f0038bbd20965214c33356a5f2651719f
 
         scores.append(score)
 
@@ -64,7 +76,11 @@ for tc in range(1, T+1):
                     nc = c + dy[d]
 
                     if 0<=nr<n and 0<=nc<m:
+<<<<<<< HEAD
                         if soil[r][c]:
+=======
+                        if soil[nr][nc] > 0:
+>>>>>>> 12f4ac7f0038bbd20965214c33356a5f2651719f
                             muddy += 1
 
                 if muddy == 4:
